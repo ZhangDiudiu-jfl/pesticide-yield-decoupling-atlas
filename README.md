@@ -4,6 +4,9 @@
 
 在线报告位于仓库的 `docs/`，可直接部署为 GitHub Pages 项目站点。
 
+- **在线报告：** https://zhangdiudiu-jfl.github.io/pesticide-yield-decoupling-atlas/
+- **GitHub 仓库：** https://github.com/ZhangDiudiu-jfl/pesticide-yield-decoupling-atlas
+
 ## 核心发现
 
 1. **报告总量继续增长，但结构已经变化。** 可报告农药折百质量从 2000 年 2.18 Mt 增至 2024 年 3.68 Mt，增长 69.3%，报告经济体从 209 个变为 208 个。2024 年除草剂、杀菌剂与杀细菌剂、杀虫剂和其他类别分别占 50.4%、23.9%、20.9% 和 4.8%。
