@@ -1,0 +1,97 @@
+{
+  "snapshotDate": "2026-12-16",
+  "retrievedAt": "2026-12-15T16:12:52.796Z",
+  "files": [
+    {
+      "code": "1357",
+      "slug": "total",
+      "label": "Pesticides (total)",
+      "source": "FAOSTAT Pesticides Use (RP), smart CSV / BigQuery API",
+      "url": "https://api.data.apps.fao.org/api/v2/bigquery?sql_url=https://data.apps.fao.org/catalog/dataset/aa9074bb-a34a-4c95-912d-056e98ba4d53/resource/98d7daf3-f445-4f08-a117-4244883b5bf7/download/pesticide-use-rp-query.sql&item_code=1357",
+      "file": "data/raw/faostat_rp_total_2026-12-16.csv",
+      "retrievedAt": "2026-12-15T16:12:30.175Z",
+      "rowCount": 7275,
+      "minYear": 1990,
+      "maxYear": 2024,
+      "sha256": "bec91de46d39ab818315b3f69a48bcae7dca9e2ce772444bc19d31573b9aac58"
+    },
+    {
+      "code": "1320",
+      "slug": "herbicides",
+      "label": "Herbicides",
+      "source": "FAOSTAT Pesticides Use (RP), smart CSV / BigQuery API",
+      "url": "https://api.data.apps.fao.org/api/v2/bigquery?sql_url=https://data.apps.fao.org/catalog/dataset/aa9074bb-a34a-4c95-912d-056e98ba4d53/resource/98d7daf3-f445-4f08-a117-4244883b5bf7/download/pesticide-use-rp-query.sql&item_code=1320",
+      "file": "data/raw/faostat_rp_herbicides_2026-12-16.csv",
+      "retrievedAt": "2026-12-15T16:12:33.897Z",
+      "rowCount": 7033,
+      "minYear": 1990,
+      "maxYear": 2024,
+      "sha256": "59e4fd419a34834cab669e05c8f7ddc9d013fff200b576b39615fd129c57c768"
+    },
+    {
+      "code": "1331",
+      "slug": "fungicides_bactericides",
+      "label": "Fungicides and Bactericides",
+      "source": "FAOSTAT Pesticides Use (RP), smart CSV / BigQuery API",
+      "url": "https://api.data.apps.fao.org/api/v2/bigquery?sql_url=https://data.apps.fao.org/catalog/dataset/aa9074bb-a34a-4c95-912d-056e98ba4d53/resource/98d7daf3-f445-4f08-a117-4244883b5bf7/download/pesticide-use-rp-query.sql&item_code=1331",
+      "file": "data/raw/faostat_rp_fungicides_bactericides_2026-12-16.csv",
+      "retrievedAt": "2026-12-15T16:12:37.692Z",
+      "rowCount": 7205,
+      "minYear": 1990,
+      "maxYear": 2024,
+      "sha256": "b8b48a270912aa6d6e2d4b9298a8aade67f5004ef448fcedeb23a6014daf5b18"
+    },
+    {
+      "code": "1309",
+      "slug": "insecticides",
+      "label": "Insecticides",
+      "source": "FAOSTAT Pesticides Use (RP), smart CSV / BigQuery API",
+      "url": "https://api.data.apps.fao.org/api/v2/bigquery?sql_url=https://data.apps.fao.org/catalog/dataset/aa9074bb-a34a-4c95-912d-056e98ba4d53/resource/98d7daf3-f445-4f08-a117-4244883b5bf7/download/pesticide-use-rp-query.sql&item_code=1309",
+      "file": "data/raw/faostat_rp_insecticides_2026-12-16.csv",
+      "retrievedAt": "2026-12-15T16:12:41.356Z",
+      "rowCount": 7275,
+      "minYear": 1990,
+      "maxYear": 2024,
+      "sha256": "0a030041635b1d33d42b04cd2e02d219f807158dd13726bf613658d183520ed4"
+    },
+    {
+      "code": "1341",
+      "slug": "plant_growth_regulators",
+      "label": "Plant Growth Regulators",
+      "source": "FAOSTAT Pesticides Use (RP), smart CSV / BigQuery API",
+      "url": "https://api.data.apps.fao.org/api/v2/bigquery?sql_url=https://data.apps.fao.org/catalog/dataset/aa9074bb-a34a-4c95-912d-056e98ba4d53/resource/98d7daf3-f445-4f08-a117-4244883b5bf7/download/pesticide-use-rp-query.sql&item_code=1341",
+      "file": "data/raw/faostat_rp_plant_growth_regulators_2026-12-16.csv",
+      "retrievedAt": "2026-12-15T16:12:44.327Z",
+      "rowCount": 5588,
+      "minYear": 1990,
+      "maxYear": 2024,
+      "sha256": "79e05d08cae39266e887b014f615f76131fe70ec25ed6bc5a9211c64a256cfe7"
+    },
+    {
+      "code": "1345",
+      "slug": "rodenticides",
+      "label": "Rodenticides",
+      "source": "FAOSTAT Pesticides Use (RP), smart CSV / BigQuery API",
+      "url": "https://api.data.apps.fao.org/api/v2/bigquery?sql_url=https://data.apps.fao.org/catalog/dataset/aa9074bb-a34a-4c95-912d-056e98ba4d53/resource/98d7daf3-f445-4f08-a117-4244883b5bf7/download/pesticide-use-rp-query.sql&item_code=1345",
+      "file": "data/raw/faostat_rp_rodenticides_2026-12-16.csv",
+      "retrievedAt": "2026-12-15T16:12:47.295Z",
+      "rowCount": 6238,
+      "minYear": 1990,
+      "maxYear": 2024,
+      "sha256": "4e1287d22f0011510dc8326cf469dc64877c45f292be7ec495367dbf7d03289b"
+    },
+    {
+      "code": "1355",
+      "slug": "other",
+      "label": "Other Pesticides nes",
+      "source": "FAOSTAT Pesticides Use (RP), smart CSV / BigQuery API",
+      "url": "https://api.data.apps.fao.org/api/v2/bigquery?sql_url=https://data.apps.fao.org/catalog/dataset/aa9074bb-a34a-4c95-912d-056e98ba4d53/resource/98d7daf3-f445-4f08-a117-4244883b5bf7/download/pesticide-use-rp-query.sql&item_code=1355",
+      "file": "data/raw/faostat_rp_other_2026-12-16.csv",
+      "retrievedAt": "2026-12-15T16:12:49.938Z",
+      "rowCount": 5614,
+      "minYear": 1990,
+      "maxYear": 2024,
+      "sha256": "727e811fda3a7cf45a7c1fe19bb67cef7d4b61bd5b7196585b7d9606799645b8"
+    }
+  ]
+}

@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="基于 FAOSTAT 1990–2024 年数据的植物保护资源效率研究：全球农药使用质量、类别结构、谷物单产与国别脱钩。">
+  <meta name="theme-color" content="#12382f">
+  <title>减量与增产之间｜植物保护资源效率图谱</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="hero" id="top">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="回到页首">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><b>田野验证</b><small>FIELDNOTES · AI4S</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#findings">发现</a>
+        <a href="#composition">质量结构</a>
+        <a href="#decoupling">国别脱钩</a>
+        <a href="#association">相关性</a>
+        <a href="#evidence">证据</a>
+        <a class="nav-cta" href="#reproduce">复现工作流</a>
+        <a href="https://github.com/ZhangDiudiu-jfl/pesticide-yield-decoupling-atlas" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </nav>
+
+    <div class="hero-grid">
+      <div class="hero-copy" data-reveal>
+        <p class="eyebrow"><span>植物保护</span><span>资源效率</span><span>FAOSTAT 1990—2024</span></p>
+        <h1>减量与增产<br><em>之间</em></h1>
+        <p class="hero-lead">当谷物单产继续上升，农药使用强度是否也必然上升？我们把 35 年、<strong data-stat="panelCountries">178</strong> 个经济体的国家面板放在一起，拆开总量、结构、国别轨迹与统计关联。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#findings">先看四个发现 <span aria-hidden="true">↓</span></a>
+          <a class="button button-ghost" href="#reproduce">查看可复现流程</a>
+        </div>
+        <div class="hero-meta">
+          <div><span>观测单元</span><b data-stat="panelRows">5,749</b><small>国家—年份</small></div>
+          <div><span>固定样本</span><b data-stat="fixedCountries">131</b><small>连续 35 年</small></div>
+          <div><span>数据快照</span><b>2026.12.16</b><small>版本冻结</small></div>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="2024 年农药折百质量概况" data-reveal>
+        <div class="hero-card-top">
+          <span>2024 · REPORTED ACTIVE INGREDIENT</span>
+          <span class="pulse-dot">可报告合计</span>
+        </div>
+        <div class="hero-number"><span data-stat="massMt">3.68</span><small>Mt</small></div>
+        <p class="hero-number-note"><b data-stat="massGrowthSigned">+69.3%</b> 相比 2000 年；报告覆盖从 <span data-stat="baseEconomies">209</span> 到 <span data-stat="latestEconomies">208</span> 个经济体，规模基本稳定。</p>
+        <div class="hero-stack" id="heroStack" role="img" aria-label="2024 年农药类别质量占比"></div>
+        <div class="hero-legend" id="heroLegend"></div>
+        <div class="hero-card-foot"><span>折百质量 ≠ 毒性或环境风险</span><span>质量占比 · 2024</span></div>
+      </aside>
+    </div>
+    <div class="hero-rule" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <section class="section section-intro" id="findings">
+      <div class="section-heading" data-reveal>
+        <p class="section-kicker">01 / THE SIGNAL</p>
+        <h2>四个数字，先拆开<br>“多用药”与“多产粮”</h2>
+        <p>时间序列上的同步增长、国家之间的横截面差异，以及同一国家内部的年际变化，并不是同一种证据。</p>
+      </div>
+
+      <div class="findings-grid">
+        <article class="finding finding-a" data-reveal>
+          <span class="finding-index">A</span>
+          <div class="finding-number"><span data-stat="massGrowth">69.3</span><small>%</small></div>
+          <h3>报告总量仍在增长</h3>
+          <p>2000–2024 年，可报告农药折百质量从 <b data-stat="baselineMass">2.18</b> Mt 增至 <b data-stat="latestMass">3.68</b> Mt。覆盖经济体数量几乎不变，增长并非单纯由新增报告者造成。</p>
+        </article>
+
+        <article class="finding finding-b" data-reveal>
+          <span class="finding-index">B</span>
+          <div class="finding-number"><span data-stat="herbicideShare">50.4</span><small>%</small></div>
+          <h3>除草剂占据一半质量</h3>
+          <p>农药结构已从 1990 年杀虫剂、杀菌剂、除草剂三足鼎立，转向以除草剂为主的质量结构。这里度量的是折百质量，不能替代毒性或生态风险评价。</p>
+          <div class="mini-composition" id="miniComposition" aria-hidden="true"></div>
+        </article>
+
+        <article class="finding finding-c" data-reveal>
+          <span class="finding-index">C</span>
+          <div class="finding-number"><span data-stat="absoluteCountries">34</span><small> / <span data-stat="decouplingCountries">160</span></small></div>
+          <h3>减量增产并非孤例</h3>
+          <p>比较 2000–2004 与 2020–2024 两个五年窗口，有 <b data-stat="absoluteCountries">34</b> 个国家单产上升且用药强度下降；中国、印度等都在其中，但各国的起点与路径差异很大。</p>
+        </article>
+
+        <article class="finding finding-d" data-reveal>
+          <span class="finding-index">D</span>
+          <div class="finding-number"><span data-stat="feBeta">0.16</span><small>β</small></div>
+          <h3>国家内部的关系更弱，也更不确定</h3>
+          <p>加入国家和年份固定效应后，单产每高 1% 只伴随约 <b data-stat="feBeta">0.16%</b> 的农药强度差异；95% 区间 <b data-stat="feCI">−0.01～0.33</b>，组内 R² 仅 <b data-stat="withinR2">0.5%</b>。跨国高相关主要不是同一国家年际变化里的稳定斜率。</p>
+        </article>
+      </div>
+
+      <aside class="caveat-strip" data-reveal>
+        <span class="caveat-label">关键限定</span>
+        <p>FAOSTAT 的来源标记很重要：全样本中只有约 <b data-stat="officialShare">31.6%</b> 的农药记录是官方值，其余包含估计、代理机构插补和外部机构值。仅取“官方值”的敏感性分析得到 β ≈ 0.73，说明估计与插补会实质影响关联结果；本研究并列报告，不挑选更“好看”的数字。</p>
+      </aside>
+    </section>
+
+    <section class="section section-green" id="composition">
+      <div class="section-heading section-heading-row" data-reveal>
+        <div>
+          <p class="section-kicker light">02 / MASS & STRUCTURE</p>
+          <h2>总量在上涨，<br>“用什么”也在改变</h2>
+        </div>
+        <p class="heading-note light-text">堆积柱表示每年总量与类别构成。为保持分子分母可比，仅纳入同一年份中总量、除草剂、杀菌剂与杀细菌剂、杀虫剂均有报告的经济体；“其他类别”由总量减去三类后得到。</p>
+      </div>
+
+      <div class="chart-panel dark-panel" data-reveal>
+        <div class="chart-title-row">
+          <div>
+            <p class="chart-eyebrow">REPORTED ACTIVE INGREDIENT · 1990—2024</p>
+            <h3>全球可报告农药折百质量与类别构成</h3>
+          </div>
+          <div class="segmented" role="group" aria-label="图表数值模式">
+            <button type="button" class="active" data-mass-mode="mass">质量 Mt</button>
+            <button type="button" data-mass-mode="share">结构占比</button>
+          </div>
+        </div>
+        <div class="chart-wrap chart-wrap-wide">
+          <div id="massChart" class="chart" role="img" aria-label="1990 至 2024 年全球农药折百质量与类别结构堆积柱图"></div>
+          <div class="chart-tooltip" id="massTooltip" hidden></div>
+        </div>
+        <div class="chart-foot-grid">
+          <div class="chart-callout"><span>2024 除草剂</span><b data-stat="herbicideSharePct">50.4%</b><small>较 2000 年提高 9.5 个百分点</small></div>
+          <div class="chart-callout"><span>2024 杀菌剂 / 杀细菌剂</span><b data-stat="fungicideSharePct">23.9%</b><small>仍是第二大质量类别，份额总体稳定</small></div>
+          <div class="chart-callout"><span>2024 杀虫剂</span><b data-stat="insecticideSharePct">20.9%</b><small>较 2000 年下降约 3.2 个百分点</small></div>
+          <div class="chart-callout"><span>共同报告范围</span><b data-stat="compositionEconomies">197</b><small>个经济体；2024 年其他类别占 4.8%</small></div>
+        </div>
+      </div>
+
+      <div class="composition-essay" data-reveal>
+        <p class="pull-quote">“总量上升”与“结构变化”是两条不同的证据线。除草剂在质量结构中的扩张，与谷物体系中的杂草管理需求相一致，但国家数据无法识别具体作物、有效成分、抗性水平或施用方式。</p>
+        <p>这也解释了为什么单纯报告“农药吨数”不足以支持植物保护决策。一个更完整的资源效率评估，至少需要同时观察作物产出、投入强度、类别结构与施用技术；如果条件允许，还应加入毒性权重、残留监测、抗性治理和天敌等非靶标影响指标。</p>
+      </div>
+    </section>
+
+    <section class="section section-cream" id="trajectory">
+      <div class="section-heading section-heading-row" data-reveal>
+        <div>
+          <p class="section-kicker">03 / FIXED PANEL</p>
+          <h2>同一批国家，<br>强度比单产跑得更快</h2>
+        </div>
+        <p class="heading-note">固定样本只保留 1990–2024 年 35 年均有正值的 <b data-stat="fixedCountries">131</b> 个国家，避免报告范围变化伪装成时间趋势。两条线都以 2000 年为 100。</p>
+      </div>
+
+      <div class="split-story">
+        <div class="chart-panel paper-panel" data-reveal>
+          <div class="chart-title-row">
+            <div>
+              <p class="chart-eyebrow">FIXED REPORTING PANEL · INDEX 2000 = 100</p>
+              <h3>中位使用强度 vs. 中位谷物单产</h3>
+            </div>
+            <div class="line-legend"><span><i class="swatch intensity"></i>农药强度</span><span><i class="swatch yield"></i>谷物单产</span></div>
+          </div>
+          <div class="chart-wrap">
+            <div id="trajectoryChart" class="chart" role="img" aria-label="固定面板中位农药强度和谷物单产指数折线图"></div>
+            <div class="chart-tooltip" id="trajectoryTooltip" hidden></div>
+          </div>
+          <p class="chart-source-note">2000–2024：固定面板总量增加 <b data-stat="fixedMassChange">71.9%</b>，中位用药强度增加 <b data-stat="fixedIntensityChange">108.6%</b>，中位谷物单产增加 <b data-stat="fixedYieldChange">34.9%</b>。</p>
+        </div>
+
+        <div class="stat-stack">
+          <article class="stat-card stat-card-lime" data-reveal>
+            <span>中位用药强度</span>
+            <b data-stat="fixedIntensityChangeSigned">+108.6%</b>
+            <p>固定 131 国样本，2000 → 2024。强度以 kg 折百 / 公顷耕地计。</p>
+          </article>
+          <article class="stat-card stat-card-yellow" data-reveal>
+            <span>中位谷物单产</span>
+            <b data-stat="fixedYieldChangeSigned">+34.9%</b>
+            <p>同一批国家同期提升，但增幅明显小于中位用药强度。</p>
+          </article>
+          <aside class="plain-insight" data-reveal>
+            <span class="insight-mark">读法</span>
+            <p>这说明在固定报告样本里，资源投入强度与产出没有等比例改善。它不说明每一个国家都必须经历相同路径，也不能单独证明减药导致增产。</p>
+          </aside>
+        </div>
+      </div>
+
+      <div class="country-lens" data-reveal>
+        <div class="country-lens-head">
+          <div>
+            <p class="chart-eyebrow">COUNTRY LENS · SELECT A PATH</p>
+            <h3>同一指标，六条不同路径</h3>
+          </div>
+          <div class="country-chips" id="countryChips" role="group" aria-label="选择国家"></div>
+        </div>
+        <div class="country-lens-grid">
+          <div class="chart-wrap chart-wrap-country">
+            <div id="countryChart" class="chart" role="img" aria-label="所选国家农药强度与谷物单产指数折线图"></div>
+            <div class="chart-tooltip" id="countryTooltip" hidden></div>
+          </div>
+          <div class="country-readout" id="countryReadout"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper" id="decoupling">
+      <div class="section-heading section-heading-row" data-reveal>
+        <div>
+          <p class="section-kicker">04 / DIVERGENT PATHS</p>
+          <h2>160 个国家，<br>走向并不相同</h2>
+        </div>
+        <p class="heading-note">比较 2000–2004 与 2020–2024 两个五年均值，每个窗口至少 3 年有效观测。横轴为用药强度变化，纵轴为谷物单产变化。越靠近左上方，越接近“减量增产”。</p>
+      </div>
+
+      <div class="scatter-layout">
+        <div class="chart-panel paper-panel scatter-panel" data-reveal>
+          <div class="chart-title-row">
+            <div>
+              <p class="chart-eyebrow">Δ PESTICIDE INTENSITY vs. Δ CEREAL YIELD</p>
+              <h3>国别脱钩地图，2000–2004 → 2020–2024</h3>
+            </div>
+            <button class="text-button" id="resetRegime" type="button">显示全部</button>
+          </div>
+          <div class="chart-wrap chart-wrap-tall">
+            <div id="scatterChart" class="chart" role="img" aria-label="各国农药强度变化与谷物单产变化散点图"></div>
+            <div class="chart-tooltip" id="scatterTooltip" hidden></div>
+          </div>
+          <p class="chart-source-note">为使主要分布可读，坐标显示范围设为用药强度 −100%～+300%、单产 −100%～+200%；<b data-stat="scatterOutside">24</b> 个超出该范围的极端比值仍在统计分类中，并记录于下载数据。</p>
+        </div>
+
+        <aside class="regime-rail" aria-label="脱钩类别统计">
+          <button type="button" class="regime-card active" data-regime="all" data-reveal>
+            <span class="regime-dot all"></span><span><b>全部</b><small><span data-stat="decouplingCountries">160</span> 个国家</small></span><strong>100%</strong>
+          </button>
+          <button type="button" class="regime-card" data-regime="absolute-decoupling" data-reveal>
+            <span class="regime-dot absolute"></span><span><b>减量增产</b><small>强度降 · 单产升</small></span><strong data-stat="absCount">34</strong>
+          </button>
+          <button type="button" class="regime-card" data-regime="relative-decoupling" data-reveal>
+            <span class="regime-dot relative"></span><span><b>相对脱钩</b><small>强度增速低于单产</small></span><strong data-stat="relCount">25</strong>
+          </button>
+          <button type="button" class="regime-card" data-regime="coupled-growth" data-reveal>
+            <span class="regime-dot coupled"></span><span><b>投入同步增长</b><small>强度增速不低于单产</small></span><strong data-stat="coupledCount">79</strong>
+          </button>
+          <button type="button" class="regime-card" data-regime="both-decline" data-reveal>
+            <span class="regime-dot decline"></span><span><b>双降</b><small>强度与单产均下降</small></span><strong data-stat="bothDeclineCount">11</strong>
+          </button>
+          <button type="button" class="regime-card" data-regime="tradeoff" data-reveal>
+            <span class="regime-dot tradeoff"></span><span><b>增产未实现</b><small>强度未降 · 单产未升</small></span><strong data-stat="tradeoffCount">11</strong>
+          </button>
+        </aside>
+      </div>
+
+      <div class="china-story" data-reveal>
+        <div class="china-badge"><span>案例</span><b>中国（大陆）</b></div>
+        <div class="china-change"><span>用药强度</span><b data-stat="chinaP">−3.8%</b></div>
+        <div class="china-change"><span>谷物单产</span><b data-stat="chinaY">+30.3%</b></div>
+        <p>在 2000–2004 至 2020–2024 的五年窗口比较中，中国进入“减量增产”象限：平均用药强度从约 <b data-stat="chinaBaseP">1.89</b> 降至 <b data-stat="chinaEndP">1.82</b> kg/ha，谷物单产均值从约 <b data-stat="chinaBaseY">4.90</b> 升至 <b data-stat="chinaEndY">6.39</b> t/ha。这里只描述国家层面的同期变化，具体机制仍需田间试验与政策评估识别。</p>
+      </div>
+    </section>
+
+    <section class="section section-night" id="association">
+      <div class="section-heading section-heading-row" data-reveal>
+        <div>
+          <p class="section-kicker light">05 / ASSOCIATION, NOT CAUSATION</p>
+          <h2>跨国越“高投入”，<br>不等于国内<br>“多用药就增产”</h2>
+        </div>
+        <p class="heading-note light-text">在 2024 年横截面上，谷物单产较高的国家往往也有较高的农药强度（Spearman ρ = <b data-stat="latestRho">0.43</b>）。但固定效应模型把稳定的国家差异和共同的年份冲击吸收后，关联明显缩小。</p>
+      </div>
+
+      <div class="association-grid">
+        <div class="association-copy" data-reveal>
+          <div class="model-box">
+            <span>模型</span>
+            <code>ln(农药 kg/ha) ~ ln(谷物单产 kg/ha) + 国家固定效应 + 年份固定效应</code>
+          </div>
+          <p>若只看原始对数相关，两个变量呈中等正相关（r = <b data-stat="rawPearson">0.51</b>）。只去除年份均值后，这一相关仍有 <b data-stat="yearCorrelation">0.50</b>，说明共同的时间趋势和跨国结构提供了很强的背景信号。</p>
+          <p>再加入国家固定效应后，模型只比较“同一个国家在不同年份的偏离”。此时 β = <b data-stat="feBeta">0.16</b>，95% 置信区间 <b data-stat="feCI">−0.01～0.33</b>，组内 R² 仅 <b data-stat="withinR2">0.5%</b>。这不足以支持一个稳定的“单产越高、用药越强”的国内斜率。</p>
+          <p class="method-note">标准误按国家聚类；β 是弹性形式的条件关联，不是因果产出弹性。单位面积产量、作物结构、气候、病虫害压力、机械化和管理技术的时变影响仍未识别。</p>
+        </div>
+
+        <div class="fe-card" data-reveal>
+          <div class="chart-title-row">
+            <div>
+              <p class="chart-eyebrow">WITHIN-COUNTRY ELASTICITY · β</p>
+              <h3>不同报告口径下，答案并不相同</h3>
+            </div>
+          </div>
+          <div id="fePlot" class="fe-plot" role="img" aria-label="全样本与仅官方值固定效应弹性及置信区间对比"></div>
+          <div class="fe-readouts">
+            <div><span>全部来源标记</span><b data-stat="feBeta">0.161</b><small>n = <span data-stat="feN">5,749</span> · 区间跨 0</small></div>
+            <div><span>仅官方值</span><b data-stat="officialBeta">0.733</b><small>n = <span data-stat="officialN">1,817</span> · 区间不跨 0</small></div>
+          </div>
+          <p class="fe-warning">敏感性差异不是脚注：官方值样本覆盖的国家和时期不同，估计值具有报告选择性。它提醒我们，数据质量与来源异质性足以改变同一个统计问题的答案。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-evidence" id="evidence">
+      <div class="section-heading" data-reveal>
+        <p class="section-kicker">06 / EVIDENCE LADDER</p>
+        <h2>把国家数据放回<br>植物保护研究与实践</h2>
+        <p>宏观面板适合定位趋势与报告差异；要回答“减药是否保产”，还需要田间试验、农场网络和综合病虫害管理研究。</p>
+      </div>
+
+      <div class="evidence-grid">
+        <article class="evidence-card evidence-featured" data-reveal>
+          <div class="evidence-meta"><span>直接文献基线</span><time>2026</time></div>
+          <h3>全球不同国家的种植业农药用量、使用强度与粮食产量相关性分析</h3>
+          <p class="evidence-authors">陈淑宁、任宗杰、闫晓静、张帅、袁会珠｜《植物保护》52(6): 67–78</p>
+          <p>该文基于 FAOSTAT 1990–2023 年数据，以单位耕地农药折百用量构建评价框架，比较全球、区域与典型国家路径，并报告了中国在较低用药强度下实现较高谷物单产的“低强度、高单产”模式。</p>
+          <div class="evidence-tags"><span>FAOSTAT</span><span>折百强度</span><span>中国案例</span></div>
+          <a href="http://www.plantprotection.ac.cn/zwbh/article/abstract/20260607" target="_blank" rel="noreferrer">阅读官方摘要页 <span>↗</span></a>
+        </article>
+
+        <article class="evidence-card" data-reveal>
+          <div class="evidence-meta"><span>田间反事实证据</span><time>2017</time></div>
+          <h3>Reducing pesticide use while preserving crop productivity and profitability on arable farms</h3>
+          <p class="evidence-authors">Lechenet et al.｜Nature Plants 3, 17008</p>
+          <p>研究法国 946 个非有机商业耕地农场，发现低农药使用与高生产力、高盈利能力之间在多数农场并未出现冲突，提示在综合管理条件下存在减量空间。</p>
+          <div class="evidence-tags"><span>农场网络</span><span>生产力</span><span>盈利能力</span></div>
+          <a href="https://doi.org/10.1038/nplants.2017.8" target="_blank" rel="noreferrer">查看论文 <span>↗</span></a>
+        </article>
+
+        <article class="evidence-card" data-reveal>
+          <div class="evidence-meta"><span>综合防治框架</span><time>2015</time></div>
+          <h3>Integrated Pest Management for Sustainable Intensification of Agriculture in Asia and Africa</h3>
+          <p class="evidence-authors">Pretty &amp; Bharucha｜Insects 6(1): 152–182</p>
+          <p>该综述把综合病虫害管理置于可持续集约化框架中，强调生态调控、农民田间学校、监测与多措施组合，而非把农药使用量单独当作治理目标。</p>
+          <div class="evidence-tags"><span>IPM</span><span>生态调控</span><span>农民参与</span></div>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4553536/" target="_blank" rel="noreferrer">阅读开放全文 <span>↗</span></a>
+        </article>
+
+        <article class="evidence-card evidence-data" data-reveal>
+          <div class="evidence-meta"><span>原始统计来源</span><time>1990–2024</time></div>
+          <h3>FAOSTAT Pesticides Use &amp; Crops and Livestock Products</h3>
+          <p class="evidence-authors">Food and Agriculture Organization of the United Nations</p>
+          <p>农药使用域提供按国家和年份汇总的折百质量、单位耕地强度与主要类别；作物与畜禽产品域提供谷物初级产品单产。研究冻结了 2026-12-16 的原始快照并记录校验和。</p>
+          <div class="evidence-tags"><span>CC BY 4.0</span><span>国家—年份</span><span>可复现快照</span></div>
+          <a href="https://www.fao.org/faostat/en/#data/RP" target="_blank" rel="noreferrer">访问 FAOSTAT <span>↗</span></a>
+        </article>
+      </div>
+
+      <aside class="synthesis" data-reveal>
+        <span class="synthesis-mark">综合判断</span>
+        <p>国家面板说明：<b>“少用药”与“高单产”可以在部分国家同时出现</b>，但没有给出一个适用于所有国家的最优用药量。更有价值的问题不是“农药越多越好还是越少越好”，而是<b>在具体作物、病虫害压力与管理条件下，如何用综合防治把不必要的投入降下来，同时守住产量、收益和生态安全。</b></p>
+      </aside>
+    </section>
+
+    <section class="section section-method" id="reproduce">
+      <div class="section-heading section-heading-row" data-reveal>
+        <div>
+          <p class="section-kicker">07 / REPRODUCIBLE WORKFLOW</p>
+          <h2>从 SKILL 到网页，<br>每一步都能重跑</h2>
+        </div>
+        <p class="heading-note">项目先建立可复用的 <code>pesticide-yield-decoupling</code> SKILL，再用它驱动数据验证、统计分析与可视化。代码、原始快照、处理表、QA 日志和数据下载都在仓库中。</p>
+      </div>
+
+      <div class="pipeline" aria-label="分析流程">
+        <article data-reveal><span>01</span><h3>FETCH</h3><p>冻结 FAOSTAT RP 与 QCL 原始快照，保存来源 URL、检索时间、过滤条件与 SHA-256。</p></article>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <article data-reveal><span>02</span><h3>VALIDATE</h3><p>调用自定义 SKILL 的验证器，检查唯一键、数值范围、正强度、单产合理区间与覆盖率。</p></article>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <article data-reveal><span>03</span><h3>ANALYZE</h3><p>计算质量结构、五年窗口脱钩分类、双向固定效应弹性、聚类标准误与报告口径敏感性。</p></article>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <article data-reveal><span>04</span><h3>PUBLISH</h3><p>从同一份 JSON 统计结果生成数据下载与无后端静态网页，并运行独立不变量核对。</p></article>
+      </div>
+
+      <div class="repro-grid">
+        <div class="terminal-card" data-reveal>
+          <div class="terminal-bar"><i></i><i></i><i></i><span>reproduce.ps1 / bash</span></div>
+          <pre><code><span class="prompt">$</span> node analysis/01_fetch_data.mjs 2026-12-16
+<span class="prompt">$</span> node analysis/02_analyze.mjs
+<span class="prompt">$</span> node analysis/03_validate.mjs
+<span class="prompt">$</span> node analysis/04_build_site.mjs
+<span class="prompt">$</span> node analysis/05_validate_site.mjs</code></pre>
+          <div class="terminal-status"><span class="status-dot"></span><span>Node.js 24 · 无 Python / 无运行时依赖</span></div>
+        </div>
+
+        <div class="skill-card" data-reveal>
+          <div class="skill-card-head"><span class="skill-icon">S</span><div><small>SELF-BUILT SKILL</small><h3>pesticide-yield-decoupling</h3></div></div>
+          <p>这个 SKILL 规定输入契约、缺失值与来源标记处理、固定样本、端点脱钩分类、固定效应模型、质量门槛与输出结构；核心分析实际导入并调用了其中的 <code>validate_panel.mjs</code>。</p>
+          <ul>
+            <li><code>skills/pesticide-yield-decoupling/SKILL.md</code></li>
+            <li><code>workflow/panel-qa.json</code> · <span data-stat="panelRows">5,749</span> 行</li>
+            <li><code>workflow/analysis-qa.json</code> · 全部通过</li>
+            <li><code>workflow/invocation-log.json</code> · 调用轨迹</li>
+          </ul>
+          <a class="download-link" href="downloads/pesticide_yield_panel.csv" download>下载清洗后的国家面板 CSV <span>↓</span></a>
+        </div>
+      </div>
+
+      <div class="limits-heading" data-reveal><span>LIMITS</span><h3>五个不能省略的边界</h3></div>
+      <div class="limits-grid">
+        <article data-reveal><span>01</span><h4>质量不是风险</h4><p>折百吨数不包含毒性、剂型、施用方式、残留、抗性与非靶标暴露差异。</p></article>
+        <article data-reveal><span>02</span><h4>观测不是试验</h4><p>固定效应减少混杂，却不能识别时变遗漏变量，不能把 β 直接称为增产弹性。</p></article>
+        <article data-reveal><span>03</span><h4>报告不是使用量</h4><p>部分国家以销售、进口或代理指标报告，FAO 也会估计或插补；来源标记会改变结果。</p></article>
+        <article data-reveal><span>04</span><h4>国家不是农场</h4><p>国家均值掩盖作物、农场规模、气候区、防治时机和施药技术差异，政策建议需要落地证据。</p></article>
+        <article data-reveal><span>05</span><h4>相关不是因果</h4><p>单产与投入都由技术、政策、市场与生态条件共同决定；需要试验、准实验与过程数据补充。</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><b>田野验证</b><small>FIELDNOTES · AI4S</small></span></a>
+      <p>一项面向资源利用与植物保护专业的可复现数据分析与可视化作业。</p>
+    </div>
+    <div class="footer-meta">
+      <p><b>数据快照</b> 2026-12-16 · FAOSTAT Pesticides Use (RP) &amp; Crops and Livestock Products (QCL)</p>
+      <p><b>引用</b> FAO. FAOSTAT. CC BY 4.0；陈淑宁等. 植物保护, 2026, 52(6): 67–78.</p>
+      <p><b>声明</b> 本页用于科研训练与方法展示，不构成具体农药推荐或田间处方。</p>
+    </div>
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

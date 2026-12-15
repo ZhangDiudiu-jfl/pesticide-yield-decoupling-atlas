@@ -1,0 +1,101 @@
+{
+  "validatedAt": "2026-12-15T16:25:49.882Z",
+  "passed": true,
+  "checks": [
+    {
+      "name": "processed CSV checksum matches panel QA",
+      "passed": true,
+      "detail": "98fc093f4a97b31860fb53ea5b80ccead30cab50640312d59d1fc4ac07dd5bdc"
+    },
+    {
+      "name": "processed CSV passes skill validator",
+      "passed": true,
+      "detail": "5749 rows, 178 countries"
+    },
+    {
+      "name": "analysis panel row count matches processed CSV",
+      "passed": true,
+      "detail": "5749 = 5749"
+    },
+    {
+      "name": "annual coverage sums to panel",
+      "passed": true,
+      "detail": "5749 rows"
+    },
+    {
+      "name": "fixed panel is complete country-year rectangle",
+      "passed": true,
+      "detail": "131 × 35 = 4585"
+    },
+    {
+      "name": "QCL raw checksum matches metadata",
+      "passed": true,
+      "detail": "4f3e7e5482114c97377da7bb5140d46ea917530ef58c31c71faa15f376114ffa"
+    },
+    {
+      "name": "RP files independently match recorded checksums",
+      "passed": true,
+      "detail": "7/7 matched"
+    },
+    {
+      "name": "latest reported mass reconciles to raw RP rows",
+      "passed": true,
+      "detail": "3,684,157 t"
+    },
+    {
+      "name": "composition classes close to common-panel total",
+      "passed": true,
+      "detail": "3657277.000 vs 3657277.000 t"
+    },
+    {
+      "name": "composition shares sum to one",
+      "passed": true,
+      "detail": "1.000000000000"
+    },
+    {
+      "name": "reported composition coverage is sufficient",
+      "passed": true,
+      "detail": "197 economies, 4 classes"
+    },
+    {
+      "name": "decoupling regimes partition country sample",
+      "passed": true,
+      "detail": "160 countries"
+    },
+    {
+      "name": "decoupling classifications agree with percentage-change signs",
+      "passed": true,
+      "detail": "160 rows checked"
+    },
+    {
+      "name": "China is present in decoupling results",
+      "passed": true,
+      "detail": "China, mainland"
+    },
+    {
+      "name": "fixed-effects result covers the full panel",
+      "passed": true,
+      "detail": "5749 rows, 178 countries, 35 years"
+    },
+    {
+      "name": "fixed-effects interval contains its point estimate",
+      "passed": true,
+      "detail": "beta=0.161, CI=[-0.008, 0.329]"
+    },
+    {
+      "name": "official-only sensitivity has a valid interval",
+      "passed": true,
+      "detail": "n=1817"
+    },
+    {
+      "name": "fixed-panel percentage changes recompute",
+      "passed": true,
+      "detail": "71.93% mass, 34.88% median yield"
+    },
+    {
+      "name": "source flags are visible in output",
+      "passed": true,
+      "detail": "{\"Value imputed by a receiving agency\":1143,\"Official figure\":1817,\"Estimated value\":2352,\"Figure from external organization\":437}"
+    }
+  ]
+}

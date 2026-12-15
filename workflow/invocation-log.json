@@ -1,0 +1,52 @@
+{
+  "workflow": "pesticide-yield-decoupling",
+  "skillPath": "skills/pesticide-yield-decoupling/SKILL.md",
+  "invokedBy": "analysis/02_analyze.mjs",
+  "skillHelper": "skills/pesticide-yield-decoupling/scripts/validate_panel.mjs",
+  "invocationMode": "import { validatePanel } from skill helper; validate generated tidy panel before any statistic is written",
+  "snapshotDate": "2026-12-16",
+  "recordedAt": "2026-12-16T00:00:00+08:00",
+  "steps": [
+    {
+      "step": 1,
+      "name": "freeze official inputs",
+      "command": "node analysis/01_fetch_data.mjs 2026-12-16",
+      "inputs": ["FAOSTAT Pesticides Use (RP), 7 aggregate/class series", "FAOSTAT Crops and Livestock Products (QCL), item 1717 / element 5412"],
+      "outputs": ["data/raw/faostat_rp_*_2026-12-16.csv", "data/raw/faostat_qcl_cereal_yield_2026-12-16.csv", "metadata sidecars with URL, retrieval time, filters and SHA-256"]
+    },
+    {
+      "step": 2,
+      "name": "invoke self-built skill",
+      "command": "node analysis/02_analyze.mjs",
+      "call": "validatePanel(panelCsv, { sourceName: 'pesticide_yield_panel.csv' })",
+      "outputs": ["workflow/panel-qa.json", "data/processed/pesticide_yield_panel.csv", "data/processed/analysis.json"]
+    },
+    {
+      "step": 3,
+      "name": "independent reconciliation",
+      "command": "node analysis/03_validate.mjs",
+      "outputs": ["workflow/analysis-qa.json"]
+    },
+    {
+      "step": 4,
+      "name": "build and verify static report",
+      "commands": ["node analysis/04_build_site.mjs", "node analysis/05_validate_site.mjs"],
+      "outputs": ["docs/", "workflow/site-qa.json"]
+    },
+    {
+      "step": 5,
+      "name": "render and interaction audit in Chrome",
+      "harness": "work/qa/check.mjs (QA-only dependency; not required by the site or analysis)",
+      "outputs": ["workflow/browser-qa.json", "work/screenshots/*.png"]
+    }
+  ],
+  "artifacts": {
+    "processedPanelSha256": "98fc093f4a97b31860fb53ea5b80ccead30cab50640312d59d1fc4ac07dd5bdc",
+    "embeddedAnalysisSha256": "8c20034ffc993a31760c67f6d1ae384ebd0fbb71dc3504dcff0bf665247e56d9",
+    "panelRows": 5749,
+    "countries": 178,
+    "fixedPanelCountries": 131,
+    "decouplingCountries": 160
+  },
+  "result": "passed"
+}

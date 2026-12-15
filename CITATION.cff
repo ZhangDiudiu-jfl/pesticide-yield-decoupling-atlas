@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this workflow or analysis, cite the repository and the underlying sources."
+title: "Between Reduction and Yield: Global Pesticide Intensity, Composition, and Cereal-Yield Decoupling (1990-2024)"
+type: software
+version: 1.0.0
+date-released: 2026-12-16
+license: MIT
+authors:
+  - name: "Resource Utilization and Plant Protection Course Project"
+references:
+  - type: article
+    title: "Correlations of pesticide use and use intensity with cereal yield across countries worldwide"
+    authors:
+      - family-names: "Chen"
+        given-names: "Shuning"
+      - family-names: "Ren"
+        given-names: "Zongjie"
+      - family-names: "Yan"
+        given-names: "Xiaojing"
+      - family-names: "Zhang"
+        given-names: "Shuai"
+      - family-names: "Yuan"
+        given-names: "Huizhu"
+    journal: "Plant Protection"
+    volume: 52
+    issue: 6
+    start: 67
+    end: 78
+    year: 2026
+    doi: "10.16688/j.zwbh.2026188"

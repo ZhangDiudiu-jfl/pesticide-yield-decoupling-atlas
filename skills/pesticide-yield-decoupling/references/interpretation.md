@@ -1,0 +1,8 @@
+# Interpretation guardrails
+
+1. **Mass is not risk.** FAOSTAT reports tonnes of active ingredient. Toxicity, formulation, application method, non-target exposure, persistence, and local ecosystems determine environmental risk. Herbicides dominating by mass do not automatically dominate risk.
+2. **Pesticide use is an input, not a measure of plant-protection need.** Pest pressure, pathogen and weed communities, climate, crop mix, resistance, yield potential, labour, machinery, extension, regulation, and farm income all affect both inputs and output. A positive elasticity is compatible with confounding by intensification and crop system.
+3. **FAOSTAT intensities cover crop protection inputs broadly.** The denominator is cropland area, while the numerator covers pesticides used in agriculture. Countries differ in reporting coverage and may use sales, imports, or imputed values as proxies. Preserve flags and note breaks.
+4. **Decoupling is an accounting description.** For 5-year endpoint windows, define absolute decoupling as yield rising while intensity falls. Relative decoupling means yield rises and intensity also rises, or falls less, such that intensity per unit yield improves. Inspect both axes rather than collapsing to one rank.
+5. **Within-country fixed effects are not causal identification.** Country fixed effects remove time-invariant national differences and year fixed effects remove common shocks, but time-varying omitted variables remain.
+6. **Triangulate with field evidence.** Cite farm-network and IPM literature showing that pesticide reduction can preserve productivity under integrated practices, while also acknowledging contexts where underuse can increase losses. Avoid universal prescriptions from country aggregates.

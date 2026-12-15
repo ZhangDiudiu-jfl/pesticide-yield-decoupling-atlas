@@ -1,0 +1,39 @@
+{
+  "browser": "Google Chrome headless via playwright-core",
+  "desktop": {
+    "title": "减量与增产之间｜植物保护资源效率图谱",
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "massRects": 140,
+    "trajectoryPaths": 2,
+    "countryPaths": 2,
+    "scatterPoints": 136,
+    "feRows": 2,
+    "heroMass": "3.68",
+    "fallbackTokensLeft": false
+  },
+  "mobile": {
+    "viewport": 390,
+    "scrollWidth": 390,
+    "chartCount": 4,
+    "bodyHeight": 18544
+  },
+  "interactions": {
+    "shareModeActive": true,
+    "brazilReadout": "巴西\n投入同步增长\n用药强度变化\n+297.0%\n谷物单产变化\n+64.9%\n2000–04 强度\n2.95 kg/ha\n2020–24 强度\n11.70 kg/ha\n\n图中两条线以 2000 年为 100，便于比较同一国家投入强度与产出路径。上方读数为 2000–2004 与 2020–2024 的五年均值变化。",
+    "dimmedPoints": 102
+  },
+  "errors": [],
+  "failed": [],
+  "checks": {
+    "noRuntimeErrors": true,
+    "noFailedRequests": true,
+    "desktopNoHorizontalOverflow": true,
+    "chartsRendered": true,
+    "headlinePopulated": true,
+    "interactionsWork": true,
+    "mobileNoHorizontalOverflow": true,
+    "mobileChartsRendered": true
+  },
+  "passed": true
+}

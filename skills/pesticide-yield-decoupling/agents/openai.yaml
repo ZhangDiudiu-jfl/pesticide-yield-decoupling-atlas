@@ -1,0 +1,4 @@
+interface:
+  display_name: Pesticide–Yield Decoupling Audit
+  short_description: Quantify pesticide intensity, composition, and crop-yield decoupling.
+  default_prompt: Use $pesticide-yield-decoupling to build a reproducible plant-protection resource audit from a dated country-year panel.

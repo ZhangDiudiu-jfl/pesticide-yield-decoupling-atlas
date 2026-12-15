@@ -1,0 +1,84 @@
+{
+  "sourceName": "pesticide_yield_panel.csv",
+  "validatedAt": "2026-12-15T16:25:47.469Z",
+  "rowCount": 5749,
+  "countryCount": 178,
+  "yearRange": [
+    1990,
+    2024
+  ],
+  "rowsByYear": {
+    "1990": 145,
+    "1991": 146,
+    "1992": 162,
+    "1993": 164,
+    "1994": 167,
+    "1995": 167,
+    "1996": 166,
+    "1997": 164,
+    "1998": 164,
+    "1999": 164,
+    "2000": 166,
+    "2001": 166,
+    "2002": 166,
+    "2003": 166,
+    "2004": 166,
+    "2005": 165,
+    "2006": 165,
+    "2007": 165,
+    "2008": 165,
+    "2009": 166,
+    "2010": 166,
+    "2011": 167,
+    "2012": 166,
+    "2013": 166,
+    "2014": 165,
+    "2015": 167,
+    "2016": 167,
+    "2017": 167,
+    "2018": 165,
+    "2019": 166,
+    "2020": 166,
+    "2021": 165,
+    "2022": 165,
+    "2023": 163,
+    "2024": 163
+  },
+  "ranges": {
+    "pesticideKgHa": [
+      0.01,
+      37.72
+    ],
+    "cerealYieldKgHa": [
+      0.1,
+      35157.2
+    ],
+    "pesticideTonnes": [
+      1,
+      800652
+    ]
+  },
+  "duplicateKeys": [],
+  "invalidNumeric": {},
+  "nonPositive": {
+    "pesticideIntensity": 0,
+    "cerealYield": 0,
+    "pesticideTonnes": 0
+  },
+  "checks": {
+    "requiredColumnsPresent": true,
+    "nonEmptyPanel": true,
+    "uniqueCountryYear": true,
+    "numericFieldsParse": true,
+    "positiveValues": true,
+    "plausibleIntensity": true,
+    "plausibleCerealYield": true
+  },
+  "passed": true,
+  "rawInventory": {
+    "faostatRpRows": 28788,
+    "faostatQclRows": 7321,
+    "joinedPanelRows": 5749,
+    "processedCsvSha256": "98fc093f4a97b31860fb53ea5b80ccead30cab50640312d59d1fc4ac07dd5bdc"
+  }
+}

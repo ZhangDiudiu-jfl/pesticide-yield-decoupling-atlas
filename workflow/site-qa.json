@@ -1,0 +1,142 @@
+{
+  "validatedAt": "2026-12-15T16:25:53.847Z",
+  "passed": true,
+  "files": {
+    "htmlBytes": 29541,
+    "cssBytes": 31991,
+    "appBytes": 30915,
+    "dataBytes": 102596
+  },
+  "checks": [
+    {
+      "name": "section #findings exists",
+      "passed": true,
+      "detail": "findings"
+    },
+    {
+      "name": "section #composition exists",
+      "passed": true,
+      "detail": "composition"
+    },
+    {
+      "name": "section #trajectory exists",
+      "passed": true,
+      "detail": "trajectory"
+    },
+    {
+      "name": "section #decoupling exists",
+      "passed": true,
+      "detail": "decoupling"
+    },
+    {
+      "name": "section #association exists",
+      "passed": true,
+      "detail": "association"
+    },
+    {
+      "name": "section #evidence exists",
+      "passed": true,
+      "detail": "evidence"
+    },
+    {
+      "name": "section #reproduce exists",
+      "passed": true,
+      "detail": "reproduce"
+    },
+    {
+      "name": "chart mount #heroStack exists",
+      "passed": true,
+      "detail": "heroStack"
+    },
+    {
+      "name": "chart mount #heroLegend exists",
+      "passed": true,
+      "detail": "heroLegend"
+    },
+    {
+      "name": "chart mount #massChart exists",
+      "passed": true,
+      "detail": "massChart"
+    },
+    {
+      "name": "chart mount #trajectoryChart exists",
+      "passed": true,
+      "detail": "trajectoryChart"
+    },
+    {
+      "name": "chart mount #countryChips exists",
+      "passed": true,
+      "detail": "countryChips"
+    },
+    {
+      "name": "chart mount #countryChart exists",
+      "passed": true,
+      "detail": "countryChart"
+    },
+    {
+      "name": "chart mount #scatterChart exists",
+      "passed": true,
+      "detail": "scatterChart"
+    },
+    {
+      "name": "chart mount #fePlot exists",
+      "passed": true,
+      "detail": "fePlot"
+    },
+    {
+      "name": "local reference favicon.svg resolves",
+      "passed": true,
+      "detail": "docs\\favicon.svg"
+    },
+    {
+      "name": "local reference styles.css resolves",
+      "passed": true,
+      "detail": "docs\\styles.css"
+    },
+    {
+      "name": "local reference downloads/pesticide_yield_panel.csv resolves",
+      "passed": true,
+      "detail": "docs\\downloads\\pesticide_yield_panel.csv"
+    },
+    {
+      "name": "local reference assets/data.js resolves",
+      "passed": true,
+      "detail": "docs\\assets\\data.js"
+    },
+    {
+      "name": "local reference app.js resolves",
+      "passed": true,
+      "detail": "docs\\app.js"
+    },
+    {
+      "name": "embedded data checksum matches source analysis",
+      "passed": true,
+      "detail": "8c20034ffc993a31760c67f6d1ae384ebd0fbb71dc3504dcff0bf665247e56d9"
+    },
+    {
+      "name": "embedded and source statistics agree",
+      "passed": true,
+      "detail": "5749 rows; beta=0.161"
+    },
+    {
+      "name": "all data-stat bindings are populated by app.js",
+      "passed": true,
+      "detail": "44 first-class bindings"
+    },
+    {
+      "name": "no unresolved template placeholders remain",
+      "passed": true,
+      "detail": "HTML/CSS/JS checked"
+    },
+    {
+      "name": "responsive and reduced-motion styles present",
+      "passed": true,
+      "detail": "mobile + reduced motion"
+    },
+    {
+      "name": "no remote runtime script is required",
+      "passed": true,
+      "detail": "all scripts local"
+    }
+  ]
+}

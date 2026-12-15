@@ -1,0 +1,25 @@
+{
+  "source": "FAOSTAT Crops and livestock products (QCL), official normalized bulk download",
+  "url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+  "filter": {
+    "item_code": "1717",
+    "item": "Cereals, primary",
+    "element_code": "5412",
+    "element": "Yield",
+    "unit": "kg/ha",
+    "years": [
+      1990,
+      2030
+    ]
+  },
+  "retrievedAt": "2026-12-15T16:12:52.788Z",
+  "snapshotDate": "2026-12-16",
+  "archiveFile": "work/downloads/qcl.zip",
+  "archiveFileSize": 33921825,
+  "archiveSha256": "c5835418c18f9322e7decbd6800f93a216eaae3cdfa31acb08f0518c0c6d6853",
+  "normalizedSourceFile": "Production_Crops_Livestock_E_All_Data_(Normalized).csv",
+  "normalizedRowsScanned": 4209110,
+  "selectedRows": 7321,
+  "file": "data/raw/faostat_qcl_cereal_yield_2026-12-16.csv",
+  "sha256": "4f3e7e5482114c97377da7bb5140d46ea917530ef58c31c71faa15f376114ffa"
+}

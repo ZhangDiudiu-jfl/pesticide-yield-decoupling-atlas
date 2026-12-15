@@ -1,0 +1,18 @@
+{
+  "name": "pesticide-yield-decoupling-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reproducible plant-protection resource audit of FAOSTAT pesticide use, composition, and cereal yield decoupling (1990-2024).",
+  "scripts": {
+    "fetch": "node analysis/01_fetch_data.mjs 2026-12-16",
+    "analyze": "node analysis/02_analyze.mjs",
+    "validate": "node analysis/03_validate.mjs",
+    "build": "node analysis/04_build_site.mjs",
+    "verify:site": "node analysis/05_validate_site.mjs",
+    "pipeline": "npm run analyze && npm run validate && npm run build && npm run verify:site",
+    "preview": "node analysis/serve_site.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
